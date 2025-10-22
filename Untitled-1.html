@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuidado del Medio Ambiente</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(to right, #a8e6cf, #dcedc1);
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #388e3c;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    main {
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    section {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    h2 {
+      color: #2e7d32;
+    }
+
+    button {
+      background-color: #66bb6a;
+      border: none;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #388e3c;
+    }
+
+    .quiz {
+      margin-top: 10px;
+    }
+
+    .quiz button {
+      display: block;
+      margin: 5px 0;
+      width: 100%;
+    }
+
+    footer {
+      text-align: center;
+      background-color: #388e3c;
+      color: white;
+      padding: 10px;
+    }
+
+    .resultado {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>¿Cómo contribuimos al cuidado del medio ambiente?</h1>
+    <p>Plataforma interactiva educativa</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. Introducción</h2>
+      <p>
+        El cambio climático afecta a todo el planeta. Cada acción que realizamos
+        puede tener un impacto positivo o negativo en el medio ambiente. A través de esta plataforma,
+        aprenderás formas sencillas y efectivas de cuidar nuestro entorno.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Acciones para cuidar el medio ambiente</h2>
+      <ul>
+        <li>Reducir el uso del plástico y reciclar correctamente.</li>
+        <li>Ahorrar energía apagando luces y aparatos innecesarios.</li>
+        <li>Usar transporte sostenible como bicicleta o caminar.</li>
+        <li>Plantar árboles y cuidar las áreas verdes.</li>
+        <li>Evitar el desperdicio de agua.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Mini Quiz Interactivo </h2>
+      <div class="quiz">
+        <p><strong>Pregunta:</strong> ¿Cuál de las siguientes acciones ayuda a reducir el cambio climático?</p>
+        <button onclick="verificarRespuesta(this, true)">Apagar luces cuando no se usan</button>
+        <button onclick="verificarRespuesta(this, false)">Usar más plástico</button>
+        <button onclick="verificarRespuesta(this, false)">Dejar el grifo abierto</button>
+        <button onclick="verificarRespuesta(this, false)">Talar árboles</button>
+        <p class="resultado" id="resultado"></p>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. Comprométete con el cambio </h2>
+      <p>Escribe una acción personal que realizarás para cuidar el planeta:</p>
+      <input type="text" id="accion" placeholder="Ejemplo: Reciclar más en casa" style="width: 80%; padding: 8px;">
+      <button onclick="guardarAccion()">Guardar compromiso</button>
+      <p id="mensajeAccion"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Plataforma Educativa Raimondina - Hecho con amor para cuidar el planeta</p>
+  </footer>
+
+  <script>
+    function verificarRespuesta(boton, correcta) {
+      const resultado = document.getElementById("resultado");
+      if (correcta) {
+        resultado.textContent = "✅ ¡Correcto! Estás ayudando a reducir el cambio climático.";
+        resultado.style.color = "green";
+      } else {
+        resultado.textContent = "❌ Incorrecto. Intenta nuevamente.";
+        resultado.style.color = "red";
+      }
+    }
+
+    function guardarAccion() {
+      const accion = document.getElementById("accion").value;
+      const mensaje = document.getElementById("mensajeAccion");
+      if (accion.trim() === "") {
+        mensaje.textContent = "Por favor, escribe una acción.";
+        mensaje.style.color = "red";
+      } else {
+        mensaje.textContent = `🌱 Gracias por tu compromiso: "${accion}"`;
+        mensaje.style.color = "green";
+      }
+    }
+  </script>
+</body>
+</html>
